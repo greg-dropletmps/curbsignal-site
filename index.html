@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-  <meta name="fo-verify" content="41732780-1691-48e1-8644-1171940f32c4" />
+<meta name="fo-verify" content="41732780-1691-48e1-8644-1171940f32c4" />
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>CurbSignal · Parking intelligence for New York City</title>
 <meta name="description" content="CurbSignal is a dedicated parking assistant for New York City, transforming city rules and live driver data into actionable intelligence.">
@@ -36,7 +36,7 @@
   .brand { display: flex; align-items: center; gap: 10px; font-weight: 600; font-size: 20px; }
   .brand svg { width: 34px; height: 34px; }
 
-  .hero { padding: 64px 0 80px; }
+  .hero { padding-top: 64px; padding-bottom: 80px; }
   .eyebrow { color: var(--brass); font-weight: 600; font-size: 13px; letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 18px; }
   .hero h1 { font-weight: 600; font-size: clamp(32px, 5vw, 52px); line-height: 1.12; letter-spacing: -0.01em; max-width: 860px; }
   .badge { display: inline-flex; align-items: center; gap: 8px; margin-top: 32px; padding: 10px 18px; border: 1px solid var(--divider); border-radius: 999px; font-size: 14px; }
@@ -65,14 +65,38 @@
   footer { border-top: 1px solid var(--divider); padding: 28px 0 44px; color: var(--ink2); font-size: 13px; }
   footer .row { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; }
 
+
+  .get { display: flex; align-items: center; gap: 28px; margin-top: 36px; }
+  .store { display: inline-flex; align-items: center; padding: 14px 26px; border-radius: 999px; background: var(--brass); color: var(--canvas); font-weight: 600; font-size: 16px; }
+  .store:hover { text-decoration: none; filter: brightness(1.08); }
+  .scan { display: none; align-items: center; gap: 14px; color: var(--ink2); font-size: 14px; }
+  .scan .qr { width: 112px; height: 112px; display: block; }
+  @media (min-width: 761px) and (hover: hover) { .scan { display: flex; } }
+
+  /* Launch animation: the app's own (FIX168), played on every load and reload. */
+  .intro { position: fixed; inset: 0; z-index: 10; background: var(--canvas); display: flex; align-items: center; justify-content: center;
+    animation: introOut 0.35s ease 2s forwards; }
+  .intro svg { width: 140px; height: 140px; overflow: visible; }
+  .intro .c { stroke-dasharray: 100 100; stroke-dashoffset: 100; opacity: 0; animation: cDraw 0.9s cubic-bezier(0.4,0,0.2,1) forwards; }
+  .intro .dot, .intro .burst { transform-box: fill-box; transform-origin: center; transform: scale(0); }
+  .intro .dot { animation: dotIn 0.25s cubic-bezier(0.2,0.8,0.2,1) 0.9s forwards; }
+  .intro .burst { opacity: 0; animation: burst 0.85s cubic-bezier(0.15,0.6,0.3,1) 1.15s forwards; }
+  @keyframes cDraw { 0% { stroke-dashoffset: 100; opacity: 0; } 1% { opacity: 1; } 100% { stroke-dashoffset: 0; opacity: 1; } }
+  @keyframes dotIn { to { transform: scale(1); } }
+  @keyframes burst { 0% { transform: scale(1); opacity: 0.45; } 100% { transform: scale(3.4); opacity: 0; } }
+  @keyframes introOut { to { opacity: 0; visibility: hidden; } }
+  @media (prefers-reduced-motion: reduce) { .intro { display: none; } }
+
   @media (max-width: 760px) {
     .stats, .brief, ul.chev { grid-template-columns: 1fr; }
-    .hero { padding: 36px 0 56px; }
+    .hero { padding-top: 36px; padding-bottom: 56px; }
     section { padding: 48px 0; }
   }
 </style>
 </head>
 <body>
+
+<div class="intro" aria-hidden="true"><svg viewBox="0 0 100 100"><path class="c" pathLength="100" d="M 67.38 28.03 H 32.23 A 9.77 9.77 0 0 0 22.46 37.79 V 62.21 A 9.77 9.77 0 0 0 32.23 71.97 H 67.38" fill="none" stroke="#C9A15B" stroke-width="10.74" stroke-linecap="round" stroke-linejoin="round"/><circle class="burst" cx="72.46" cy="50" r="6.45" fill="#C9A15B"/><circle class="dot" cx="72.46" cy="50" r="6.45" fill="#C9A15B"/></svg></div>
 
 <header>
   <div class="wrap">
