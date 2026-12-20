@@ -73,19 +73,16 @@
   .scan .qr { width: 112px; height: 112px; display: block; }
   @media (min-width: 761px) and (hover: hover) { .scan { display: flex; } }
 
-  /* Launch animation: the app's own (FIX168), played on every load and reload. */
-  .intro { position: fixed; inset: 0; z-index: 10; background: var(--canvas); display: flex; align-items: center; justify-content: center;
-    animation: introOut 0.35s ease 2s forwards; }
-  .intro svg { width: 140px; height: 140px; overflow: visible; }
-  .intro .c { stroke-dasharray: 100 100; stroke-dashoffset: 100; opacity: 0; animation: cDraw 0.9s cubic-bezier(0.4,0,0.2,1) forwards; }
-  .intro .dot, .intro .burst { transform-box: fill-box; transform-origin: center; transform: scale(0); }
-  .intro .dot { animation: dotIn 0.25s cubic-bezier(0.2,0.8,0.2,1) 0.9s forwards; }
-  .intro .burst { opacity: 0; animation: burst 0.85s cubic-bezier(0.15,0.6,0.3,1) 1.15s forwards; }
+  /* The header logo plays the app's launch animation (FIX168 timings) on every load and reload, then settles. */
+  .brand svg { overflow: visible; }
+  .brand .c { stroke-dasharray: 100 100; stroke-dashoffset: 100; opacity: 0; animation: cDraw 0.9s cubic-bezier(0.4,0,0.2,1) 0.15s forwards; }
+  .brand .dot, .brand .burst { transform-box: fill-box; transform-origin: center; transform: scale(0); }
+  .brand .dot { animation: dotIn 0.25s cubic-bezier(0.2,0.8,0.2,1) 1.05s forwards; }
+  .brand .burst { opacity: 0; animation: burst 0.85s cubic-bezier(0.15,0.6,0.3,1) 1.3s forwards; }
   @keyframes cDraw { 0% { stroke-dashoffset: 100; opacity: 0; } 1% { opacity: 1; } 100% { stroke-dashoffset: 0; opacity: 1; } }
   @keyframes dotIn { to { transform: scale(1); } }
   @keyframes burst { 0% { transform: scale(1); opacity: 0.45; } 100% { transform: scale(3.4); opacity: 0; } }
-  @keyframes introOut { to { opacity: 0; visibility: hidden; } }
-  @media (prefers-reduced-motion: reduce) { .intro { display: none; } }
+  @media (prefers-reduced-motion: reduce) { .brand .c, .brand .dot, .brand .burst { animation: none; } .brand .c { stroke-dashoffset: 0; opacity: 1; } .brand .dot { transform: none; } }
 
   @media (max-width: 760px) {
     .stats, .brief, ul.chev { grid-template-columns: 1fr; }
@@ -96,12 +93,11 @@
 </head>
 <body>
 
-<div class="intro" aria-hidden="true"><svg viewBox="0 0 100 100"><path class="c" pathLength="100" d="M 67.38 28.03 H 32.23 A 9.77 9.77 0 0 0 22.46 37.79 V 62.21 A 9.77 9.77 0 0 0 32.23 71.97 H 67.38" fill="none" stroke="#C9A15B" stroke-width="10.74" stroke-linecap="round" stroke-linejoin="round"/><circle class="burst" cx="72.46" cy="50" r="6.45" fill="#C9A15B"/><circle class="dot" cx="72.46" cy="50" r="6.45" fill="#C9A15B"/></svg></div>
 
 <header>
   <div class="wrap">
     <div class="brand" aria-label="CurbSignal">
-      <svg viewBox="0 0 100 100" aria-hidden="true"><path d="M 67.38 28.03 H 32.23 A 9.77 9.77 0 0 0 22.46 37.79 V 62.21 A 9.77 9.77 0 0 0 32.23 71.97 H 67.38" fill="none" stroke="#C9A15B" stroke-width="10.74" stroke-linecap="round" stroke-linejoin="round"/><circle cx="72.46" cy="50" r="6.45" fill="#C9A15B"/></svg>
+      <svg viewBox="0 0 100 100" aria-hidden="true"><path class="c" pathLength="100" d="M 67.38 28.03 H 32.23 A 9.77 9.77 0 0 0 22.46 37.79 V 62.21 A 9.77 9.77 0 0 0 32.23 71.97 H 67.38" fill="none" stroke="#C9A15B" stroke-width="10.74" stroke-linecap="round" stroke-linejoin="round"/><circle class="burst" cx="72.46" cy="50" r="6.45" fill="#C9A15B"/><circle class="dot" cx="72.46" cy="50" r="6.45" fill="#C9A15B"/></svg>
       CurbSignal
     </div>
   </div>
