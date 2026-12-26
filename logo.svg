@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="none">
+  <!-- CurbSignal's mark: the 90° C (Greg 2026-10-17) with the asterisk in its opening (Greg 2026-12-25, WEB1; was a dot). Brass. The same
+       drawing as components/LogoMark.tsx (lib/markSignal). -->
+  <path d="M 67.38 28.03 H 32.23 A 9.77 9.77 0 0 0 22.46 37.79 V 62.21 A 9.77 9.77 0 0 0 32.23 71.97 H 67.38" fill="none" stroke="#C9A15B" stroke-width="10.74" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 72.46 42.5 L 72.46 57.5 M 78.96 46.25 L 65.96 53.75 M 78.96 53.75 L 65.96 46.25" fill="none" stroke="#C9A15B" stroke-width="3.6" stroke-linecap="round"/>
+</svg>
