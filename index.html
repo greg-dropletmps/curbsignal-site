@@ -85,11 +85,11 @@
   .tile svg { display: block; width: 111px; height: 111px; }
   .scan { font-size: 15px; font-weight: 600; line-height: 1.35; }
 
-  footer { border-top: 1px solid var(--divider); padding: 28px 0 44px; font-size: 13px; line-height: 1.5; color: var(--muted); display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; }
+  footer { border-top: 1px solid var(--divider); padding: 28px 0 44px; font-size: 13px; line-height: 1.5; color: var(--muted); display: flex; flex-direction: column; align-items: flex-start; gap: 4px; }
   footer a { color: var(--muted); }
 
   /* The five steps (Greg, 2026-12-26; airbnb.com's widths): under 744, 744, 950, 1128, 1440. */
-  @media (min-width: 744px) { :root { --side: 32px; --sec: 56px; --h1: 44px; } }
+  @media (min-width: 744px) { :root { --side: 32px; --sec: 56px; --h1: 44px; } footer { flex-direction: row; justify-content: space-between; align-items: baseline; gap: 24px; } }
   @media (min-width: 950px) { :root { --side: 40px; --sec: 64px; --h1: 50px; } .does { grid-template-columns: repeat(2, minmax(0, 1fr)); } .why { grid-template-columns: repeat(3, minmax(0, 1fr)); } .qr { display: block; } }
   @media (min-width: 1128px) { :root { --side: 48px; --h1: 56px; } }
   @media (min-width: 1440px) { :root { --side: 80px; --sec: 80px; --h1: 60px; } .wrap { max-width: 1360px; } }
@@ -166,9 +166,9 @@
   <section>
     <h2>Why it&nbsp;matters</h2>
     <div class="why">
-      <div><h3>Constrained&nbsp;supply</h3><p class="body">NYC curb demand exceeds supply, and the alternatives are costly: Tickets, meters or&nbsp;garages.</p></div>
-      <div><h3>Wasted&nbsp;search</h3><p class="body">Drivers circle blocks they can't legally use. The costs are time, traffic and&nbsp;emissions.</p></div>
-      <div><h3>A better&nbsp;search</h3><p class="body">Start your search with CurbSignal and stay ahead of the&nbsp;curve.</p></div>
+      <div><h3>Constrained&nbsp;supply</h3><p class="body">NYC curb demand exceeds supply, and the alternatives are garages, meters or&nbsp;tickets.</p></div>
+      <div><h3>Wasted&nbsp;search</h3><p class="body">Drivers circle blocks they can't legally use, leading to congestion, emissions and&nbsp;frustration.</p></div>
+      <div><h3>Exclusive&nbsp;advantage</h3><p class="body">CurbSignal's guided search and real-time data let you maneuver ahead of the&nbsp;curve.</p></div>
     </div>
   </section>
 
@@ -187,7 +187,7 @@
   </section>
 
   <footer>
-    <span>© 2026 Metaphor Parent&nbsp;LLC.</span>
+    <span>© 2026 Metaphor Parent&nbsp;LLC</span>
     <span><a href="/privacy">Privacy</a> · <a href="/terms">Terms</a> · New York,&nbsp;NY</span>
   </footer>
 </main>
